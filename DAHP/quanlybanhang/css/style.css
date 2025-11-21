@@ -1,0 +1,235 @@
+@import url("https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap");
+
+:root {
+  /* Biến màu sắc */
+  --bg-color: #f6f5f9;
+  --sidebar-bg: #e9e9f3;
+  --sidebar-active: #d6d6ee;
+  --main-bg: #ffffff;
+  --border-color: #e0e0e0;
+  --text-color: #333;
+  --secondary-text-color: #666;
+  --accent-color: #5b55d9;
+  --btn-color: #5b55d9;
+  --btn-text-color: #fff;
+}
+
+/* --------------------------------------------------------------------- */
+/* --- LOẠI BỎ THỤT LỀ & THIẾT LẬP BOX-MODEL --- */
+/* --------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding-left: 0; /* Loại bỏ thụt lề mặc định của danh sách */
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------- */
+/* --- thông báo  --- */
+/* --------------------------------------------------------------------- */
+.toast-container {
+  z-index: 3000 !important;
+  top: 80px !important;
+  right: 1rem;
+}
+
+/* --------------------------------------------------------------------- */
+/* --- BỐ CỤC CHUNG VÀ FLEXBOX (SIDEBAR EXTENSION) --- */
+/* --------------------------------------------------------------------- */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: var(--bg-color);
+  overflow-x: hidden; /* Ngăn chặn cuộn ngang không cần thiết */
+}
+
+.page-wrapper {
+  display: flex;
+  min-height: 100vh; /* Đảm bảo wrapper cao ít nhất bằng màn hình */
+  flex-direction: column;
+}
+
+.content-area {
+  display: flex; /* Xếp ngang (Sidebar + Main Content Area) */
+  flex: 1; /* Chiếm hết không gian còn lại */
+  height: auto; /* Cho phép giãn nở theo nội dung bên trong */
+  align-items: stretch;
+  background-color: var(--main-bg);
+}
+
+/* Sidebar */
+.sidebar-menu {
+  width: 250px;
+  flex-shrink: 0;
+  background-color: var(--main-bg);
+  border-right: 1px solid var(--border-color);
+  height: 100%;
+  max-height: 100%;
+}
+
+/* Định dạng Menu Sidebar */
+.sidebar-menu .nav-link {
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+  border-radius: 0.25rem;
+}
+.sidebar-menu .nav-link:hover,
+.sidebar-menu .nav-link.active {
+  background-color: var(--sidebar-active);
+  color: var(--accent-color);
+}
+.sidebar-menu .nav-link i {
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
+
+/* Link List Styling */
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.link-list li {
+  margin-bottom: 10px;
+}
+.link-list a {
+  color: var(--secondary-text-color);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.link-list a:hover {
+  color: var(--accent-color);
+}
+
+/* Khu vực nội dung bên phải (Bao gồm Main Content và Footer) */
+.right-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Main Content Area (Giờ là phần giữa Header và Footer)*/
+.main-content-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column; /* Xếp dọc (Header + Content Scroll + Footer) */
+  overflow: visible; /* Đảm bảo nội dung không bị cắt */
+}
+
+/* Header */
+.main-header {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Vùng nội dung cuộn */
+.content-scroll {
+  flex-grow: 1;
+  overflow-y: visible; /* QUAN TRỌNG: Loai bỏ cuộn nội bộ để nội dung đẩy Footer xuống */
+  background-color: var(--bg-color);
+  padding-bottom: 30px;
+}
+
+/* --------------------------------------------------------------------- */
+/* --- FOOTER STYLES --- */
+/* --------------------------------------------------------------------- */
+.footer {
+  padding: 30px 40px 10px 40px;
+  border-top: 1px solid var(--border-color);
+  flex-shrink: 0; /* Giữ Footer cố định ở dưới cùng của main-content-area */
+}
+
+/* ... (Giữ nguyên các style footer khác) ... */
+.col-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--text-color);
+  text-transform: uppercase;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: var(--secondary-text-color);
+}
+.contact-item i {
+  color: var(--accent-color);
+  width: 15px;
+  text-align: center;
+}
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+.social-links a {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: var(--bg-color);
+  color: var(--secondary-text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+.social-links a:hover {
+  background-color: var(--accent-color);
+  color: var(--btn-text-color);
+}
+.footer-bottom {
+  padding: 15px 0;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  color: var(--secondary-text-color);
+}
+.designer-credit .fa-heart {
+  color: #ff0000;
+  margin-left: 5px;
+}
+
+/* --------------------------------------------------------------------- */
+/* --- MEDIA QUERIES (Giữ nguyên) --- */
+/* --------------------------------------------------------------------- */
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  /* Giữ nguyên các chỉnh sửa card nhân viên nếu có */
+}
+
+/* Mobile (max-width: 640px) */
+@media (max-width: 640px) {
+  .sidebar-menu {
+    width: 60px; /* Sidebar nhỏ hơn */
+  }
+  .sidebar-menu .p-3 {
+    display: none; /* Ẩn logo nếu sidebar quá nhỏ */
+  }
+  .sidebar-menu .nav-link i {
+    margin-right: 0;
+  }
+  /* Đảm bảo .nav-link không có padding-left để chữ không bị thụt lề quá nhiều */
+  .sidebar-menu .nav-link {
+    padding-left: 0;
+  }
+  .sidebar-menu .nav-link span {
+    display: none; /* Ẩn chữ trong sidebar */
+  }
+  .main-header {
+    padding: 15px;
+  }
+}
